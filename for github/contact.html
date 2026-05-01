@@ -1,0 +1,45 @@
+<form id="enquiry-form" action="https://formspree.io/f/mpqbznpd" method="POST">
+
+  <div class="form-row">
+    <div class="form-group">
+      <label class="form-label" for="enq-first">First name</label>
+      <input type="text" id="enq-first" name="first_name" class="form-input" placeholder="First name" required>
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="enq-last">Last name</label>
+      <input type="text" id="enq-last" name="last_name" class="form-input" placeholder="Last name" required>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label class="form-label" for="enq-email">Email address</label>
+    <input type="email" id="enq-email" name="email" class="form-input" placeholder="you@yourdomain.com" required>
+  </div>
+
+  <div class="form-group">
+    <label class="form-label" for="enq-phone">WhatsApp / Telegram (optional)</label>
+    <input type="tel" id="enq-phone" name="phone" class="form-input" placeholder="+855 ...">
+  </div>
+
+  <div class="form-group">
+    <label class="form-label" for="enq-product">I'm enquiring about</label>
+    <select id="enq-product" name="product" class="form-select" required>
+      <option value="" disabled selected>Select a programme</option>
+      <option value="The Creativity Barn">The Creativity Barn — 8-week intensive</option>
+      <option value="The Creative Bento">The Creative Bento™ — structured consultancy</option>
+      <option value="The Copy Shop">The Copy Shop — one-day workshop</option>
+      <option value="General">General enquiry about the school</option>
+    </select>
+  </div>
+
+  <div class="form-group">
+    <label class="form-label" for="enq-message">Your message</label>
+    <textarea id="enq-message" name="message" class="form-textarea" placeholder="Tell us what you'd like to know. No pitch from our end either." required></textarea>
+  </div>
+
+  <input type="hidden" name="_subject" value="PPAS Enquiry">
+  <input type="hidden" name="_replyto" name="email">
+  <button type="submit" class="form-submit" id="enq-submit">Send enquiry</button>
+  <div class="success-msg" id="enq-success">Thank you — your message has been received. We'll be in touch within three working days.</div>
+
+</form>

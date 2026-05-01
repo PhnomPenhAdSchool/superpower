@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Copy Shop — Phnom Penh Ad School</title>
+<meta name="description" content="A one-day copywriting workshop. Surprising copy from brief to headline. Weekly from July 2026. USD 325 per participant. Phnom Penh.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+/* ── Reset ───────────────────────────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'EB Garamond',Georgia,serif;background:#F2EDE8;color:#111111;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+/* ── Tokens ──────────────────────────────────────────────────────── */
+:root{
+  --orange:#C94A1F;--orange-d:#993C1D;--orange-p:#FFF0E8;--orange-t:#712B13;
+  --ink:#111111;--gray:#555550;--lgray:#888880;
+  --cream:#FDFAF7;--stone:#F2EDE8;--dark:#1A1208;--dark-mid:#2A1E10;
+  --border:#D8D0C8;--border-dark:#2A2018;
+  --serif:'EB Garamond',Georgia,serif;
+  --sans:'Barlow',sans-serif;
+  --cond:'Barlow Condensed',sans-serif;
+}
+
+/* ── Layout ──────────────────────────────────────────────────────── */
+.site{max-width:1100px;margin:0 auto;padding:0 2rem}
+.site-sm{max-width:720px;margin:0 auto;padding:0 2rem}
+.site-md{max-width:900px;margin:0 auto;padding:0 2rem}
+
+/* ── Type helpers ────────────────────────────────────────────────── */
+.t-label{font-family:var(--cond);font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--orange)}
+
+/* ── NAV ─────────────────────────────────────────────────────────── */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(242,237,232,.96);backdrop-filter:blur(8px);border-bottom:.5px solid var(--border)}
+.nav-inner{max-width:1100px;margin:0 auto;padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:56px}
+.nav-home{font-family:var(--cond);font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--lgray);text-decoration:none;transition:color .2s}
+.nav-home:hover{color:var(--orange)}
+.nav-home span{color:var(--orange)}
+.nav-title{font-family:var(--cond);font-size:14px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
+.nav-cta{font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--orange);text-decoration:none;border:1px solid var(--orange);padding:6px 16px;transition:all .2s}
+.nav-cta:hover{background:var(--orange);color:#FFF8F0}
+
+/* ── HERO ────────────────────────────────────────────────────────── */
+.hero{background:var(--stone);padding-top:56px;border-bottom:.5px solid var(--border);overflow:hidden;position:relative}
+.hero-inner{display:grid;grid-template-columns:1fr 1fr;min-height:calc(100vh - 56px);align-items:stretch}
+
+/* Left — dark panel */
+.hero-left{background:var(--dark);padding:5rem 3.5rem 4rem;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.hero-left::after{content:'';position:absolute;bottom:-20%;right:-20%;width:60%;height:60%;background:radial-gradient(circle,#2A1E10 0%,transparent 65%);pointer-events:none}
+.hero-eyebrow{font-family:var(--cond);font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--orange);margin-bottom:2rem;opacity:0;animation:fadeUp .7s ease .2s forwards}
+.hero-title{font-family:var(--serif);font-size:clamp(3.5rem,6vw,5.5rem);font-weight:400;line-height:1.0;letter-spacing:-.02em;color:#FFFFFF;margin-bottom:1.5rem;opacity:0;animation:fadeUp .8s ease .35s forwards}
+.hero-subtitle{font-family:var(--serif);font-size:1.2rem;font-style:italic;color:#C4B49A;margin-bottom:3rem;line-height:1.5;opacity:0;animation:fadeUp .8s ease .5s forwards}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap;opacity:0;animation:fadeUp .8s ease .65s forwards}
+.btn-primary{display:inline-block;background:var(--orange);color:#FFF8F0;font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:.06em;padding:13px 28px;text-decoration:none;transition:background .2s}
+.btn-primary:hover{background:var(--orange-d)}
+.btn-outline{display:inline-block;color:#C4B49A;font-family:var(--sans);font-size:12px;padding:13px 0;text-decoration:none;border-bottom:1px solid #443322;transition:color .2s,border-color .2s}
+.btn-outline:hover{color:#FFF;border-color:#FFF}
+.hero-left-foot{opacity:0;animation:fadeUp .8s ease .8s forwards}
+.hero-left-foot p{font-family:var(--sans);font-size:11px;color:#665544;line-height:1.9;letter-spacing:.02em}
+.hero-left-foot strong{color:#998877;font-weight:600}
+
+/* Right — stone panel with time grid */
+.hero-right{background:var(--stone);padding:5rem 3rem 4rem;display:flex;flex-direction:column;justify-content:space-between;border-left:.5px solid var(--border);opacity:0;animation:fadeIn .9s ease .5s forwards}
+.hero-right-label{font-family:var(--cond);font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--orange);margin-bottom:2rem}
+.schedule-grid{display:flex;flex-direction:column;gap:0;flex:1}
+.schedule-session{padding:.65rem 0;border-bottom:.5px solid var(--border);display:grid;grid-template-columns:72px 1fr;gap:1rem;align-items:baseline}
+.schedule-session:first-child{border-top:.5px solid var(--border)}
+.schedule-session.break-row{opacity:.45}
+.s-time{font-family:var(--cond);font-size:12px;font-weight:600;color:var(--lgray);letter-spacing:.04em}
+.s-body{}
+.s-name{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--ink);display:block;margin-bottom:1px}
+.s-desc{font-family:var(--sans);font-size:11px;color:var(--lgray);line-height:1.4}
+.session-am .s-time{color:var(--orange)}
+.session-pm .s-time{color:var(--orange-d)}
+
+/* ── BELIEF STRIP ─────────────────────────────────────────────────── */
+.belief{background:var(--cream);border-top:.5px solid var(--border);border-bottom:.5px solid var(--border);padding:4rem 0}
+.belief-grid{display:grid;grid-template-columns:1fr 2fr;gap:5rem;align-items:center}
+.belief-label{font-family:var(--cond);font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--orange);margin-bottom:1.2rem}
+.belief-quote{font-family:var(--serif);font-size:clamp(1.4rem,2.5vw,2rem);font-weight:400;line-height:1.3;color:var(--ink);font-style:italic}
+.belief-quote::before{content:'\201C'}
+.belief-quote::after{content:'\201D'}
+.belief-attr{font-family:var(--sans);font-size:12px;color:var(--lgray);margin-top:1rem;letter-spacing:.04em}
+.belief-body{display:flex;flex-direction:column;gap:1.5rem}
+.belief-body p{font-family:var(--serif);font-size:1.05rem;line-height:1.82;color:var(--gray)}
+.belief-body strong{color:var(--ink);font-weight:500}
+
+/* ── THE DAY ──────────────────────────────────────────────────────── */
+.the-day{padding:6rem 0;background:var(--stone)}
+.day-header{margin-bottom:4rem}
+.day-header .t-label{margin-bottom:1.2rem}
+.day-headline{font-family:var(--serif);font-size:clamp(1.8rem,3vw,2.6rem);font-weight:400;line-height:1.2;letter-spacing:-.01em;color:var(--ink)}
+
+/* Session blocks */
+.session-blocks{display:flex;flex-direction:column;gap:2px}
+.session-block{display:grid;grid-template-columns:200px 1fr;border:.5px solid var(--border)}
+.session-block-am{border-left:3px solid var(--orange)}
+.session-block-pm{border-left:3px solid var(--orange-d)}
+.session-block-break{border-left:3px solid var(--border);opacity:.6}
+
+.sb-left{background:var(--cream);padding:1.5rem 1.5rem;border-right:.5px solid var(--border)}
+.sb-time{font-family:var(--cond);font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--orange);margin-bottom:.3rem}
+.session-block-pm .sb-time{color:var(--orange-d)}
+.sb-num{font-family:var(--cond);font-size:32px;font-weight:400;color:var(--border);line-height:1;margin-bottom:.5rem}
+.sb-exercise{font-family:var(--cond);font-size:14px;font-weight:700;color:var(--ink);letter-spacing:.04em;text-transform:uppercase;margin-bottom:.3rem}
+.sb-tactic{font-family:var(--sans);font-size:11px;color:var(--lgray)}
+
+.sb-right{background:#FFFFFF;padding:1.5rem 2rem}
+.sb-title{font-family:var(--serif);font-size:1.2rem;font-style:italic;color:var(--ink);margin-bottom:.75rem}
+.sb-body{font-family:var(--sans);font-size:13px;line-height:1.65;color:var(--gray)}
+.sb-quote{font-family:var(--serif);font-size:1rem;font-style:italic;color:var(--gray);border-left:2px solid var(--border);padding-left:1rem;margin-top:.8rem}
+.session-block-break .sb-right{background:var(--stone)}
+.session-block-break .sb-title{font-style:normal;font-size:1rem;color:var(--lgray)}
+
+/* ── PRINCIPLES ──────────────────────────────────────────────────── */
+.principles{padding:6rem 0;background:var(--dark);border-top:.5px solid var(--border-dark)}
+.principles-header{margin-bottom:3.5rem}
+.principles-header .t-label{color:var(--orange);margin-bottom:1.2rem}
+.principles-headline{font-family:var(--serif);font-size:clamp(1.8rem,3vw,2.4rem);font-weight:400;line-height:1.2;color:#FFFFFF}
+.principles-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2px}
+.principle-card{background:#221A0E;padding:2rem;border:.5px solid #2A2018;position:relative}
+.principle-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--orange);opacity:.4}
+.principle-num{font-family:var(--cond);font-size:11px;font-weight:700;color:var(--orange);letter-spacing:.12em;margin-bottom:.8rem}
+.principle-text{font-family:var(--serif);font-size:1.05rem;line-height:1.7;color:#C4B49A}
+.principle-text strong{color:#FFFFFF;font-weight:400;display:block;font-size:1.15rem;margin-bottom:.4rem;font-style:italic}
+
+/* ── WHO ─────────────────────────────────────────────────────────── */
+.who{padding:6rem 0;background:var(--cream);border-top:.5px solid var(--border)}
+.who-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start}
+.who-left .t-label{margin-bottom:1.2rem}
+.who-headline{font-family:var(--serif);font-size:clamp(1.8rem,3vw,2.5rem);font-weight:400;line-height:1.18;color:var(--ink);letter-spacing:-.01em}
+.who-right p{font-family:var(--serif);font-size:1.05rem;line-height:1.82;color:var(--gray);margin-bottom:1.2rem}
+.who-right p:last-child{margin-bottom:0}
+.who-right strong{color:var(--ink);font-weight:500}
+.who-list{list-style:none;margin-top:2rem;display:flex;flex-direction:column;gap:0}
+.who-list li{font-family:var(--sans);font-size:.9rem;color:var(--gray);padding:.7rem 0;border-bottom:.5px solid var(--border);display:flex;gap:.75rem;align-items:flex-start;line-height:1.5}
+.who-list li:first-child{border-top:.5px solid var(--border)}
+.who-pip{width:5px;height:5px;background:var(--orange);border-radius:50%;flex-shrink:0;margin-top:6px}
+.who-list strong{color:var(--ink);font-weight:600;display:block}
+
+/* ── BOOKING ─────────────────────────────────────────────────────── */
+.booking{padding:6rem 0;background:var(--stone);border-top:.5px solid var(--border)}
+.booking-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem}
+.booking-left .t-label{margin-bottom:1.2rem}
+.booking-headline{font-family:var(--serif);font-size:clamp(1.8rem,3vw,2.4rem);font-weight:400;line-height:1.2;letter-spacing:-.01em;color:var(--ink);margin-bottom:1.5rem}
+.booking-left p{font-family:var(--serif);font-size:1.05rem;line-height:1.82;color:var(--gray);margin-bottom:1.2rem}
+
+.fee-block{background:var(--cream);border:.5px solid var(--border);border-top:3px solid var(--orange);padding:2.5rem;margin-bottom:2rem}
+.fee-amount{font-family:var(--serif);font-size:3.5rem;font-weight:400;color:var(--ink);line-height:1;margin-bottom:.25rem}
+.fee-per{font-family:var(--sans);font-size:12px;color:var(--lgray);letter-spacing:.08em;text-transform:uppercase;margin-bottom:1.5rem}
+.fee-details{display:flex;flex-direction:column;gap:0}
+.fee-row{display:flex;justify-content:space-between;align-items:baseline;padding:.55rem 0;border-bottom:.5px solid var(--border)}
+.fee-row:first-of-type{border-top:.5px solid var(--border)}
+.fee-row-label{font-family:var(--sans);font-size:12px;color:var(--lgray);font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.fee-row-value{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--ink)}
+
+.contact-cards{display:flex;flex-direction:column;gap:1px;margin-bottom:1.5rem}
+.contact-card{background:var(--cream);border:.5px solid var(--border);padding:1.1rem 1.4rem;display:flex;justify-content:space-between;align-items:center}
+.contact-card-label{font-family:var(--sans);font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--lgray)}
+.contact-card-value{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--orange-d);text-decoration:none;transition:color .2s}
+.contact-card-value:hover{color:var(--orange)}
+.booking-note{font-family:var(--sans);font-size:11px;color:var(--lgray);line-height:1.6;font-style:italic}
+
+/* ── FOOTER ──────────────────────────────────────────────────────── */
+.footer{padding:2rem 0;border-top:.5px solid var(--border);background:var(--stone)}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.footer-name{font-family:var(--cond);font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);margin-bottom:3px}
+.footer-sub{font-family:var(--sans);font-size:11px;color:var(--lgray)}
+.footer-sub a{color:var(--orange);text-decoration:none}
+.footer-right{font-family:var(--sans);font-size:11px;color:var(--lgray);text-align:right;line-height:1.8}
+.footer-right a{color:var(--orange-d);text-decoration:none}
+
+/* ── Reveal ──────────────────────────────────────────────────────── */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .65s ease,transform .65s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:.1s}
+.reveal-delay-2{transition-delay:.2s}
+.reveal-delay-3{transition-delay:.3s}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+/* ── Responsive ──────────────────────────────────────────────────── */
+@media(max-width:900px){
+  .hero-inner{grid-template-columns:1fr;min-height:auto}
+  .hero-right{border-left:none;border-top:.5px solid var(--border)}
+  .hero-left{padding:4rem 2rem 3rem}
+  .belief-grid,.who-grid,.booking-grid{grid-template-columns:1fr;gap:3rem}
+  .session-block{grid-template-columns:1fr}
+  .sb-left{border-right:none;border-bottom:.5px solid var(--border)}
+  .principles-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){
+  .hero-left{padding:3rem 1.5rem 2.5rem}
+  .hero-right{padding:3rem 1.5rem 2.5rem}
+  .principles-grid{grid-template-columns:1fr}
+  .the-day,.principles,.who,.booking{padding:4rem 0}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="https://www.phnompenhadschool.com" class="nav-home">
+      <span>Phnom Penh Ad School</span> &nbsp;/&nbsp; The Copy Shop
+    </a>
+    <span class="nav-title">The Copy Shop</span>
+    <a href="#booking" class="nav-cta">Book a session</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+
+    <!-- Left — name and argument -->
+    <div class="hero-left">
+      <div>
+        <p class="hero-eyebrow">A one-day copywriting workshop &middot; Phnom Penh</p>
+        <h1 class="hero-title">The Copy<br>Shop</h1>
+        <p class="hero-subtitle">Surprising copy &mdash;<br>from brief to headline.</p>
+        <div class="hero-actions">
+          <a href="#the-day" class="btn-primary">See the day</a>
+          <a href="#booking" class="btn-outline">Book a session</a>
+        </div>
+      </div>
+      <div class="hero-left-foot">
+        <p><strong>Weekly</strong> from July 2026</p>
+        <p><strong>12&ndash;16 participants</strong> per session</p>
+        <p><strong>USD 325</strong> per participant</p>
+        <p><strong>Phnom Penh</strong> &middot; In-person &middot; One day</p>
+      </div>
+    </div>
+
+    <!-- Right — day at a glance -->
+    <div class="hero-right">
+      <p class="hero-right-label">The day at a glance</p>
+      <div class="schedule-grid">
+        <div class="schedule-session session-am">
+          <span class="s-time">09:00</span>
+          <span class="s-body"><span class="s-name">Sailboat</span><span class="s-desc">What does success look like?</span></span>
+        </div>
+        <div class="schedule-session session-am">
+          <span class="s-time">09:30</span>
+          <span class="s-body"><span class="s-name">Premortem</span><span class="s-desc">Imagine it goes quietly wrong</span></span>
+        </div>
+        <div class="schedule-session session-am">
+          <span class="s-time">10:00</span>
+          <span class="s-body"><span class="s-name">Assumption Map</span><span class="s-desc">What do we assume about the audience?</span></span>
+        </div>
+        <div class="schedule-session session-am">
+          <span class="s-time">10:30</span>
+          <span class="s-body"><span class="s-name">How Might We&hellip;</span><span class="s-desc">Turn problems into invitations</span></span>
+        </div>
+        <div class="schedule-session break-row">
+          <span class="s-time">11:00</span>
+          <span class="s-body"><span class="s-name">Break</span></span>
+        </div>
+        <div class="schedule-session session-am">
+          <span class="s-time">11:15</span>
+          <span class="s-body"><span class="s-name">Mind Map</span><span class="s-desc">Warm up the mind</span></span>
+        </div>
+        <div class="schedule-session session-am">
+          <span class="s-time">11:30</span>
+          <span class="s-body"><span class="s-name">Idea Eight</span><span class="s-desc">Eight headlines in eight minutes</span></span>
+        </div>
+        <div class="schedule-session session-am">
+          <span class="s-time">11:45</span>
+          <span class="s-body"><span class="s-name">From headline to paragraph</span><span class="s-desc">Write three to five honest sentences</span></span>
+        </div>
+        <div class="schedule-session session-am">
+          <span class="s-time">12:15</span>
+          <span class="s-body"><span class="s-name">Gallery walk</span><span class="s-desc">Silent sharing &mdash; borrow wisely</span></span>
+        </div>
+        <div class="schedule-session break-row">
+          <span class="s-time">12:30</span>
+          <span class="s-body"><span class="s-name">Lunch</span></span>
+        </div>
+        <div class="schedule-session session-pm">
+          <span class="s-time">13:30</span>
+          <span class="s-body"><span class="s-name">T-Bar Format</span><span class="s-desc">Make your idea clear to others</span></span>
+        </div>
+        <div class="schedule-session session-pm">
+          <span class="s-time">13:50</span>
+          <span class="s-body"><span class="s-name">Rose, Thorn, Bud</span><span class="s-desc">Kind, specific feedback</span></span>
+        </div>
+        <div class="schedule-session break-row">
+          <span class="s-time">14:35</span>
+          <span class="s-body"><span class="s-name">Break</span></span>
+        </div>
+        <div class="schedule-session session-pm">
+          <span class="s-time">14:50</span>
+          <span class="s-body"><span class="s-name">Revision</span><span class="s-desc">Revise headline and paragraph</span></span>
+        </div>
+        <div class="schedule-session session-pm">
+          <span class="s-time">15:10</span>
+          <span class="s-body"><span class="s-name">Before &amp; after showcase</span><span class="s-desc">Celebrating progress, not perfection</span></span>
+        </div>
+        <div class="schedule-session session-pm">
+          <span class="s-time">15:40</span>
+          <span class="s-body"><span class="s-name">Who, What, When</span><span class="s-desc">A quiet promise to yourself</span></span>
+        </div>
+        <div class="schedule-session session-pm" style="border-bottom:none">
+          <span class="s-time">15:55</span>
+          <span class="s-body"><span class="s-name">Close</span></span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- BELIEF -->
+<section class="belief">
+  <div class="site">
+    <div class="belief-grid">
+      <div class="reveal">
+        <p class="belief-label">The belief</p>
+        <blockquote class="belief-quote">The best pieces of copy are the ones I have spent a lot of time on.</blockquote>
+        <p class="belief-attr">&mdash; David Abbott</p>
+      </div>
+      <div class="belief-body reveal reveal-delay-2">
+        <p>The Copy Shop is built on a single conviction: <strong>the best copy isn&rsquo;t the cleverest. It&rsquo;s the most honest.</strong> The most surprising copy comes not from a bigger vocabulary but from a more careful relationship with the truth of what you&rsquo;re trying to say.</p>
+        <p>Participants arrive with a real brief. They leave with a headline, a paragraph, and a clearer understanding of what it means to write for a reader they actually respect. Thirteen exercises. One day. Work that is noticeably better than the work they arrived with.</p>
+        <p>Not because they&rsquo;ve learned new tricks. Because they&rsquo;ve spent the day being honest about the problem &mdash; and the reader &mdash; in a way that Monday morning rarely allows.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- THE DAY -->
+<section class="the-day" id="the-day">
+  <div class="site">
+    <div class="day-header reveal">
+      <p class="t-label">The thirteen exercises</p>
+      <h2 class="day-headline">Every exercise connects directly to real copy on the page.</h2>
+    </div>
+
+    <div class="session-blocks">
+
+      <!-- ── Morning ─────────────────────────────────────────────── -->
+
+      <div class="session-block session-block-am reveal">
+        <div class="sb-left">
+          <div class="sb-time">09:00 &mdash; 30 MINS</div>
+          <div class="sb-num">01</div>
+          <div class="sb-exercise">Sailboat</div>
+          <div class="sb-tactic">Goal alignment</div>
+        </div>
+        <div class="sb-right">
+          <p class="sb-title">&ldquo;A clever headline that doesn&rsquo;t achieve the goal is just a clever headline &mdash; and no one pays for that.&rdquo;</p>
+          <p class="sb-body">Before writing a single word, the room agrees on what winning looks like. Participants write their goal on a sticky note and place it near the island. Then they name their barriers &mdash; budget, cautious client, a category that resists freshness. A secret vote surfaces the most important goal and the most worrying obstacle. Both stay visible all day.</p>
+        </div>
+      </div>
+
+      <div class="session-block session-block-am reveal">
+        <div class="sb-left">
+          <div class="sb-time">09:30 &mdash; 30 MINS</div>
+          <div class="sb-num">02</div>
+          <div class="sb-exercise">Premortem</div>
+          <div class="sb-tactic">Foresight &amp; honesty</div>
+        </div>
+        <div class="sb-right">
+          <p class="sb-title">&ldquo;A little foresight saves a lot of regret.&rdquo;</p>
+          <p class="sb-body">Imagine the campaign has launched and it simply doesn&rsquo;t work. No drama. Just silence. Why might that happen? Three minutes of private writing &mdash; one reason per note. The group surfaces patterns: headline too vague, tone wrong for the audience, brief misread. These are kept on the side of every workspace as a quiet warning, not a deterrent.</p>
+        </div>
+      </div>
+
+      <div class="session-block session-block-am reveal">
+        <div class="sb-left">
+          <div class="sb-time">10:00 &mdash; 30 MINS</div>
+          <div class="sb-num">03</div>
+          <div class="sb-exercise">Assumption Map</div>
+          <div class="sb-tactic">Audience insight</div>
+        </div>
+        <div class="sb-right">
+          <p class="sb-title">&ldquo;The most common mistake in copywriting is assuming you know how someone else feels.&rdquo;</p>
+          <p class="sb-body">A 2&times;2 grid: certain to unknown on one axis, low to high risk on the other. What do we believe about our audience&rsquo;s hopes, fears, daily frustrations? Each assumption goes on a sticky note and finds its position. The notes in the top-right corner &mdash; the ones we&rsquo;re least sure about &mdash; are usually the ones that contain the most truthful insight.</p>
+        </div>
+      </div>
+
+      <div class="session-block session-block-am reveal">
+        <div class="sb-left">
+          <div class="sb-time">10:30 &mdash; 30 MINS</div>
+          <div class="sb-num">04</div>
+          <div class="sb-exercise">How Might We&hellip;</div>
+          <div class="sb-tactic">Brief transformation</div>
+        </div>
+        <div class="sb-right">
+          <p class="sb-title">&ldquo;A brief that says &lsquo;sell this product&rsquo; is a door slammed shut. A question that begins &lsquo;How might we&hellip;&rsquo; opens a window.&rdquo;</p>
+          <p class="sb-body">Take the most interesting assumption from the top-right corner and transform it into a question that invites many answers. Each participant writes two or three How Might We questions. The room shares one each. The group quietly notes which question feels most fruitful &mdash; the one that seems to contain a dozen possible headlines rather than just one.</p>
+        </div>
+      </div>
+
+      <div class="session-block session-block-break reveal">
+        <div class="sb-left">
+          <div class="sb-time">11:00 &mdash; 15 MINS</div>
+          <div class="sb-num"></div>
+          <div class="sb-exercise">Break</div>
+        </div>
+        <div class="sb-right">
+          <p class="sb-title">Step outside. Look at something green. Let the questions settle.</p>
+        </div>
+      </div>
+
+      <div class="session-block session-block-am reveal">
+        <div class="sb-left">
+          <div class="sb-time">11:15 &mdash; 15 MINS</div>
+          <div class="sb-num">05</div>
+          <div class="sb-exercise">Mind Map</div>
+          <div class="sb-tactic">Free association</div>
+        </div>
+        <div class="sb-right">
+          <p class="sb-title">&ldquo;Think of it as gathering kindling for a fire.&rdquo;</p>
+          <p class="sb-body">The chosen How Might We question goes in the centre of an A3 sheet. Five minutes of free association &mdash; any word, any memory, any small observation. No talking. No erasing. The pen moves without editorial permission. The silliest word is often the one that unlocks a truth. This is not writing. It is warming up the mind before writing.</p>
+        </div>
+      </div>
+
+      <div class="session-block session-block-am reveal">
+        <div class="sb-left">
+          <div class="sb-time">11:30 &mdash; 10 MINS</div>
+          <div class="sb-num">06</div>
+          <div class="sb-exercise">Idea Eight</div>
+          <div class="sb-tactic">Volume &amp; velocity</div>
+        </div>
+        <div class="sb-right">
+          <p class="sb-title">&ldquo;Your best idea is never your first.&rdquo;</p>
+          <p class="sb-body">Paper folded into eight boxes. One minute per box. Eight headlines in eight minutes. Box seven should be the most straightforward, almost boring version &mdash; the one any competent writer would write. Box eight should be the one that makes you smile a little. The first three boxes are the brain clearing its throat. The last two are where you start to interest yourself.</p>
+          <p class="sb-quote">&ldquo;Don&rsquo;t stop to judge. The time for judging comes later.&rdquo;</p>
+        </div>
+      </div>
+
+      <div class="session-block session-block-am reveal">
+        <div class="sb-left">
+          <div class="sb-time">11:45 &mdash; 30 MINS</div>
+          <div class="sb-num">07</div>
+          <div class="sb-exercise">Headline to paragraph</div>
+          <div class="sb-tactic">Copy draft</div>
+        </div>
+        <div class="sb-right">
+          <p class="sb-title">&ldquo;A headline promises something. The copy delivers it.&rdquo;</p>
+          <p class="sb-body">Take the favourite headline from the eight &mdash; not necessarily the cleverest, but the one that feels truest. Now write three to five sentences that follow it. Speak as one human to another. No jargon. No shouting. One clear, honest thought after another. If stuck, answer this: what would you say to a friend who asked &lsquo;Why should I care?&rsquo; Write that. Just that.</p>
+        </div>
+      </div>
+
+      <div class="session-block session-block-am reveal">
+        <div class="sb-left">
+          <div class="sb-time">12:15 &mdash; 15 MINS</div>
+          <div class="sb-num">08</div>
+          <div class="sb-exercise">Gallery walk</div>
+          <div class="sb-tactic">Silent sharing</div>
+        </div>
+        <div class="sb-right">
+          <p class="sb-title">&ldquo;Learning is faster when you steal wisely.&rdquo;</p>
+          <p class="sb-body">All work goes on the wall. Participants walk in silence. A small star sticker on the line that surprised them most &mdash; not necessarily the best overall piece of writing, but the sharpest single moment. No discussion yet. The room looks. Learns. Borrows. Returns to their desk with something they didn&rsquo;t have before.</p>
+        </div>
+      </div>
+
+      <div class="session-block session-block-break reveal">
+        <div class="sb-left">
+          <div class="sb-time">12:30 &mdash; 60 MINS</div>
+          <div class="sb-num"></div>
+          <div class="sb-exercise">Lunch</div>
+        </div>
+        <div class="sb-right">
+          <p class="sb-title">Talk about anything except the brief.</p>
+        </div>
+      </div>
+
+      <!-- ── Afternoon ───────────────────────────────────────────── -->
+
+      <div class="session-block session-block-pm reveal">
+        <div class="sb-left">
+          <div class="sb-time">13:30 &mdash; 20 MINS</div>
+          <div class="sb-num">09</div>
+          <div class="sb-exercise">T-Bar Format</div>
+          <div class="sb-tactic">Concept clarity</div>
+        </div>
+        <div class="sb-right">
+          <p class="sb-title">&ldquo;Make your idea understandable to anyone.&rdquo;</p>
+          <p class="sb-body">A T-Bar has two parts: the visual idea on one side, the headline and copy on the other. The two must work together &mdash; neither should be able to exist without the other. Participants draw their concept (stick figures are fine) and write their headline and paragraph alongside it. The T-Bar is the first real test of whether the headline and the idea are genuinely the same thing or just neighbouring thoughts.</p>
+        </div>
+      </div>
+
+      <div class="session-block session-block-pm reveal">
+        <div class="sb-left">
+          <div class="sb-time">13:50 &mdash; 45 MINS</div>
+          <div class="sb-num">10</div>
+          <div class="sb-exercise">Rose, Thorn, Bud</div>
+          <div class="sb-tactic">Structured feedback</div>
+        </div>
+        <div class="sb-right">
+          <p class="sb-title">&ldquo;You are not here to impress. You are here to make each other better.&rdquo;</p>
+          <p class="sb-body">Pairs. Each person presents their T-Bar for two to three minutes. Their partner gives exactly one Rose &mdash; something that genuinely works &mdash; one Thorn &mdash; a specific place where the copy could be clearer, truer, or more interesting &mdash; and one Bud &mdash; not a rewrite, just a direction for growth. Written on sticky notes in the correct colours. Pairs rotate for a second round if time allows.</p>
+          <p class="sb-quote">&ldquo;If you can&rsquo;t find a Thorn, ask: &lsquo;What would a kind but honest friend say?&rsquo;&rdquo;</p>
+        </div>
+      </div>
+
+      <div class="session-block session-block-break reveal">
+        <div class="sb-left">
+          <div class="sb-time">14:35 &mdash; 15 MINS</div>
+          <div class="sb-num"></div>
+          <div class="sb-exercise">Break</div>
+        </div>
+        <div class="sb-right">
+          <p class="sb-title">Tea, water, stretch. Don&rsquo;t check your phone unless you have to.</p>
+        </div>
+      </div>
+
+      <div class="session-block session-block-pm reveal">
+        <div class="sb-left">
+          <div class="sb-time">14:50 &mdash; 20 MINS</div>
+          <div class="sb-num">11</div>
+          <div class="sb-exercise">Revision</div>
+          <div class="sb-tactic">Deliberate change</div>
+        </div>
+        <div class="sb-right">
+          <p class="sb-title">&ldquo;The goal is not perfection. The goal is progress.&rdquo;</p>
+          <p class="sb-body">Take the feedback that felt most true &mdash; probably the Bud. Change at least two words in the headline. Change at least one sentence in the paragraph &mdash; or add one small, specific detail. Write the before and after on a single sheet. If the after is identical to the before, something hasn&rsquo;t been listened to. Even a small change can make a big difference. Trust the process.</p>
+        </div>
+      </div>
+
+      <div class="session-block session-block-pm reveal">
+        <div class="sb-left">
+          <div class="sb-time">15:10 &mdash; 30 MINS</div>
+          <div class="sb-num">12</div>
+          <div class="sb-exercise">Before &amp; after showcase</div>
+          <div class="sb-tactic">Group share</div>
+        </div>
+        <div class="sb-right">
+          <p class="sb-title">&ldquo;This is a celebration of learning, not a competition.&rdquo;</p>
+          <p class="sb-body">Each participant stands and reads their original headline and paragraph. Then their revised version. The room gives one Rose &mdash; something that improved &mdash; and one Bud &mdash; one more small suggestion for next time. No Thorn here. The before-and-after is the clearest evidence of what one day can do. The room sees it for themselves.</p>
+        </div>
+      </div>
+
+      <div class="session-block session-block-pm reveal">
+        <div class="sb-left">
+          <div class="sb-time">15:40 &mdash; 15 MINS</div>
+          <div class="sb-num">13</div>
+          <div class="sb-exercise">Who, What, When</div>
+          <div class="sb-tactic">Commitment to action</div>
+        </div>
+        <div class="sb-right">
+          <p class="sb-title">&ldquo;The best workshop in the world is useless if nothing changes on Monday.&rdquo;</p>
+          <p class="sb-body">One specific promise. Not &lsquo;try harder&rsquo; &mdash; something like &lsquo;I will write eight headlines before choosing one&rsquo; or &lsquo;I will ask my team what they assume about the audience.&rsquo; Written on a sticky note. Shared aloud. Checked for specificity: could you start it tomorrow? Three columns on the wall: Who / What / When. The action stays there. So does the accountability.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PRINCIPLES -->
+<section class="principles" id="principles">
+  <div class="site">
+    <div class="principles-header reveal">
+      <p class="t-label">Key reminders</p>
+      <h2 class="principles-headline">What participants take home &mdash; beyond the copy they wrote.</h2>
+    </div>
+    <div class="principles-grid">
+      <div class="principle-card reveal">
+        <div class="principle-num">01</div>
+        <p class="principle-text"><strong>Don&rsquo;t over-promise.</strong> The reader is intelligent. Exaggeration loses trust faster than silence.</p>
+      </div>
+      <div class="principle-card reveal reveal-delay-1">
+        <div class="principle-num">02</div>
+        <p class="principle-text"><strong>Write as you would speak to someone you respect.</strong> Not a boss. Not a stranger. A friend you don&rsquo;t want to bore.</p>
+      </div>
+      <div class="principle-card reveal reveal-delay-2">
+        <div class="principle-num">03</div>
+        <p class="principle-text"><strong>If you can&rsquo;t say it simply, you haven&rsquo;t understood it yet.</strong> Complexity is not sophistication. It is usually confusion in disguise.</p>
+      </div>
+      <div class="principle-card reveal">
+        <div class="principle-num">04</div>
+        <p class="principle-text"><strong>Read your copy aloud.</strong> If it sounds false, change it. The ear is a better editor than the eye.</p>
+      </div>
+      <div class="principle-card reveal reveal-delay-1">
+        <div class="principle-num">05</div>
+        <p class="principle-text"><strong>The first draft is you telling yourself the idea.</strong> The second draft is you telling the reader. They are not the same document.</p>
+      </div>
+      <div class="principle-card reveal reveal-delay-2">
+        <div class="principle-num">06</div>
+        <p class="principle-text"><strong>Surprise is not a shout.</strong> It&rsquo;s a small, true detail the reader didn&rsquo;t expect but instantly recognises as their own.</p>
+      </div>
+      <div class="principle-card reveal">
+        <div class="principle-num">07</div>
+        <p class="principle-text"><strong>Better to be clear than clever.</strong> Better to be honest than fast. But try &mdash; always &mdash; to be both.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHO -->
+<section class="who">
+  <div class="site">
+    <div class="who-grid">
+      <div class="who-left reveal">
+        <p class="t-label">Who this is for</p>
+        <h2 class="who-headline">Anyone who writes in order to persuade someone.</h2>
+        <ul class="who-list">
+          <li><span class="who-pip"></span><span><strong>Copywriters</strong>Junior to senior. The exercises work at every level. The reminders work harder the more experienced you are.</span></li>
+          <li><span class="who-pip"></span><span><strong>Marketing professionals</strong>The people who brief the writers. Understanding the process makes the brief better. A better brief makes everything better.</span></li>
+          <li><span class="who-pip"></span><span><strong>Agency teams</strong>Account managers, strategists, planners. Copy is not the copywriter&rsquo;s problem alone. It belongs to the room.</span></li>
+          <li><span class="who-pip"></span><span><strong>In-house creative teams</strong>Brand managers, comms leads, social producers. Everyone who writes something that needs to land.</span></li>
+          <li><span class="who-pip"></span><span><strong>Business owners</strong>Who write their own materials and wonder why the words don&rsquo;t quite do what they want.</span></li>
+        </ul>
+      </div>
+      <div class="who-right reveal reveal-delay-2">
+        <p>The Copy Shop is not remedial training. It is not a course for people who can&rsquo;t write. It is a workshop for people who already write &mdash; and know their writing could be more honest, more surprising, more useful to the reader than it currently is.</p>
+        <p>Every participant works from the same real brief. The brief is chosen in advance by the facilitator &mdash; a real product, a real audience, a real problem worth solving. The work they produce is real work. Not exercises. Not examples. Work they can actually use.</p>
+        <p><strong>The Copy Shop runs weekly from July 2026.</strong> Sessions are capped at 16 participants to preserve the quality of the feedback. Agency teams can book a session exclusively for their own people. Individuals can join a mixed session with practitioners from across industries.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="booking" id="booking">
+  <div class="site">
+    <div class="booking-grid">
+      <div class="booking-left reveal">
+        <p class="t-label">Book a session</p>
+        <h2 class="booking-headline">One day. One brief. Work you&rsquo;ll use on Monday.</h2>
+        <p>Sessions run weekly from July 2026 in Phnom Penh. Individual bookings and exclusive team sessions are both available. All the detail you need is to the right.</p>
+        <p>If you have a question before committing &mdash; about the brief, the format, whether this is right for your team &mdash; write to us. The conversation starts before the commitment.</p>
+        <p>The Copy Shop is a product of Phnom Penh Ad School. For information on the school&rsquo;s other programmes &mdash; <a href="https://www.phnompenhadschool.com" style="color:var(--orange-d);text-decoration:none;font-weight:500">The Creativity Barn</a> and <a href="https://www.phnompenhadschool.com" style="color:var(--orange-d);text-decoration:none;font-weight:500">The Creative Bento&trade;</a> &mdash; visit the school site.</p>
+      </div>
+
+      <div class="booking-right reveal reveal-delay-2">
+        <div class="fee-block">
+          <div class="fee-amount">USD 325</div>
+          <div class="fee-per">Per participant</div>
+          <div class="fee-details">
+            <div class="fee-row">
+              <span class="fee-row-label">Format</span>
+              <span class="fee-row-value">One day, in-person</span>
+            </div>
+            <div class="fee-row">
+              <span class="fee-row-label">Hours</span>
+              <span class="fee-row-value">09:00 &mdash; 16:00</span>
+            </div>
+            <div class="fee-row">
+              <span class="fee-row-label">Cohort size</span>
+              <span class="fee-row-value">12 &mdash; 16 participants</span>
+            </div>
+            <div class="fee-row">
+              <span class="fee-row-label">Frequency</span>
+              <span class="fee-row-value">Weekly from July 2026</span>
+            </div>
+            <div class="fee-row">
+              <span class="fee-row-label">Location</span>
+              <span class="fee-row-value">Phnom Penh, Cambodia</span>
+            </div>
+            <div class="fee-row">
+              <span class="fee-row-label">Team sessions</span>
+              <span class="fee-row-value">Available on request</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-cards">
+          <div class="contact-card">
+            <span class="contact-card-label">Email</span>
+            <a href="mailto:hello@phnompenhadschool.com" class="contact-card-value">hello@phnompenhadschool.com</a>
+          </div>
+          <div class="contact-card">
+            <span class="contact-card-label">WhatsApp &amp; Telegram</span>
+            <a href="https://wa.me/85595811770" target="_blank" rel="noopener" class="contact-card-value">+855 95 811 770</a>
+          </div>
+          <div class="contact-card">
+            <span class="contact-card-label">The school</span>
+            <a href="https://www.phnompenhadschool.com" target="_blank" rel="noopener" class="contact-card-value">phnompenhadschool.com &rarr;</a>
+          </div>
+        </div>
+        <p class="booking-note">Sessions close when the cohort is full. Team bookings require a minimum of 12 participants and must be confirmed at least two weeks in advance.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="site">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-name">The Copy Shop</div>
+        <div class="footer-sub">A product of <a href="https://www.phnompenhadschool.com">Phnom Penh Ad School</a></div>
+      </div>
+      <div class="footer-right">
+        Phnom Penh, Cambodia<br>
+        <a href="mailto:hello@phnompenhadschool.com">hello@phnompenhadschool.com</a><br>
+        <a href="https://wa.me/85595811770">+855 95 811 770</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting){ e.target.classList.add('visible'); obs.unobserve(e.target); }
+  });
+}, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const t = document.querySelector(a.getAttribute('href'));
+    if(t){ e.preventDefault(); t.scrollIntoView({ behavior:'smooth', block:'start' }); }
+  });
+});
+</script>
+
+</body>
+</html>
