@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- ============================================================
+  SITEMAP — phnompenhadschool.com (main domain only)
+  Upload as: https://phnompenhadschool.com/sitemap.xml
+
+  NOTE: Sitemaps can only list URLs from ONE host. The product
+  subdomains need their own sitemaps (provided as separate files):
+    - creativitybarn.phnompenhadschool.com/sitemap.xml
+    - creativebento.phnompenhadschool.com/sitemap.xml
+    - copyshop.phnompenhadschool.com/sitemap.xml
+
+  Update <lastmod> whenever a page's content changes.
+  Add any new pages (blog, manifesto, about, apply) as they launch.
+============================================================ -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+
+  <url>
+    <loc>https://phnompenhadschool.com/</loc>
+    <lastmod>2026-11-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+
+  <!-- RECOMMENDED NEW PAGES — add as you build them.
+       These support the content strategy and give Google
+       more entry points into the site:
+
+  <url>
+    <loc>https://phnompenhadschool.com/manifesto</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://phnompenhadschool.com/journal</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://phnompenhadschool.com/apply</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://phnompenhadschool.com/about-hisham-sahudin</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  -->
+
+</urlset>

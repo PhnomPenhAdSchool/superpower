@@ -1,0 +1,37 @@
+# ============================================================
+# robots.txt — phnompenhadschool.com
+# Upload as: https://phnompenhadschool.com/robots.txt
+#
+# Each subdomain should serve this same file (with its own
+# sitemap line adjusted accordingly).
+# ============================================================
+
+# --- Crawl permissions ---------------------------------------
+User-agent: *
+Allow: /
+
+# --- Content signals (optional, express reservation of rights)
+# Standard crawlers ignore these; AI platforms that honour
+# content signals will respect them. Adjust to your preference.
+# search:   allow indexing and search-result snippets
+# ai-input: allow use in AI-generated answers (RAG, grounding)
+# ai-train: allow use for training/fine-tuning AI models
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+
+# --- Sitemaps ------------------------------------------------
+Sitemap: https://phnompenhadschool.com/sitemap.xml
+
+# ============================================================
+# IMPORTANT — submit each of these in Google Search Console:
+#   https://phnompenhadschool.com/sitemap.xml
+#   https://creativitybarn.phnompenhadschool.com/sitemap.xml
+#   https://creativebento.phnompenhadschool.com/sitemap.xml
+#   https://copyshop.phnompenhadschool.com/sitemap.xml
+#
+# Then:
+#   1. Register all four properties in Search Console
+#      (use Domain property to cover all subdomains at once)
+#   2. Use "URL Inspection" > "Request Indexing" on all
+#      four homepages
+#   3. Do the same in Bing Webmaster Tools (free, 10 min)
+# ============================================================
