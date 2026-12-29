@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thank you — your payment is being confirmed</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'EB Garamond',Georgia,serif;background:#FDFAF7;color:#111;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;min-height:100vh;overflow-x:hidden;position:relative}
+body::before{content:'';position:fixed;top:-20%;right:-15%;width:55vw;height:55vw;background:radial-gradient(circle,rgba(201,74,31,.07) 0%,transparent 65%);border-radius:50%;pointer-events:none;z-index:0}
+body::after{content:'';position:fixed;bottom:-25%;left:-10%;width:45vw;height:45vw;background:radial-gradient(circle,rgba(201,74,31,.05) 0%,transparent 65%);border-radius:50%;pointer-events:none;z-index:0}
+:root{
+  --orange:#C94A1F;--orange-d:#993C1D;
+  --ink:#111;--gray:#555550;--lgray:#888880;
+  --cream:#FDFAF7;--stone:#F2EDE8;
+  --border:#E0D8D0;
+  --serif:'EB Garamond',Georgia,serif;
+  --sans:'Barlow',sans-serif;
+  --cond:'Barlow Condensed',sans-serif;
+}
+.wrap{flex:1;display:flex;align-items:center;justify-content:center;padding:4rem 2rem;position:relative;z-index:1}
+.inner{max-width:620px;width:100%;text-align:center;position:relative;z-index:1}
+.eyebrow{font-family:var(--cond);font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--orange);margin-bottom:2rem;opacity:0;animation:fadeUp .8s ease .2s forwards}
+h1{font-family:var(--serif);font-size:clamp(2.2rem,5vw,3.6rem);font-weight:400;line-height:1.12;letter-spacing:-.02em;color:var(--ink);margin-bottom:1.6rem;max-width:18ch;margin-left:auto;margin-right:auto;opacity:0;animation:fadeUp .9s ease .4s forwards}
+h1 em{font-style:italic;color:var(--orange)}
+.lede{font-family:var(--serif);font-size:1.2rem;line-height:1.72;color:var(--gray);margin-bottom:2rem;opacity:0;animation:fadeUp .9s ease .6s forwards}
+.divider{width:40px;height:1.5px;background:var(--orange);margin:2.5rem auto;opacity:0;animation:fadeUp .9s ease .8s forwards}
+.detail{font-family:var(--serif);font-size:1.05rem;line-height:1.75;color:var(--gray);margin-bottom:1rem;opacity:0;animation:fadeUp .9s ease 1s forwards}
+.detail strong{color:var(--ink);font-weight:500}
+.card{background:#FFF;border:1px solid var(--border);padding:1.8rem 2rem;margin:2.5rem auto 0;max-width:460px;text-align:left;opacity:0;animation:fadeUp .9s ease 1.2s forwards}
+.card .lbl{font-family:var(--cond);font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--orange);margin-bottom:.8rem}
+.card .row{display:flex;gap:1rem;padding:.6rem 0;border-bottom:.5px solid var(--border);align-items:baseline}
+.card .row:last-child{border-bottom:none}
+.card .row .k{font-family:var(--sans);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--lgray);min-width:90px}
+.card .row .v{font-family:var(--serif);font-size:1rem;color:var(--ink);line-height:1.5}
+.aside{font-family:var(--serif);font-size:.95rem;font-style:italic;line-height:1.7;color:var(--lgray);margin-top:2rem;max-width:440px;margin-left:auto;margin-right:auto;opacity:0;animation:fadeUp .9s ease 1.4s forwards}
+.aside a{color:var(--orange-d);text-decoration:underline;text-underline-offset:3px}
+footer{padding:2rem;text-align:center;font-family:var(--sans);font-size:11px;letter-spacing:.08em;color:var(--lgray)}
+footer a{color:var(--gray);text-decoration:none}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@media (max-width:560px){
+  .wrap{padding:3rem 1.5rem}
+  .card{padding:1.4rem 1.5rem}
+  .card .row{flex-direction:column;gap:.1rem}
+  .card .row .k{min-width:0}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="inner">
+    <div class="eyebrow">Phnom Penh Ad School  ·  The Copy Shop · Solo</div>
+    <h1>Thank you. Your payment is being <em>confirmed.</em></h1>
+    <p class="lede">The transfer usually lands in our account within a few minutes. I check the inbox twice a day — once in the morning, once in the late afternoon — and send your access link personally.</p>
+
+    <div class="divider"></div>
+
+    <p class="detail">Your access link and the companion PDF workbook will arrive at the email address you gave, <strong>within 24 hours</strong> — usually within a few.</p>
+
+    <div class="card">
+      <div class="lbl">What happens next</div>
+      <div class="row"><div class="k">01</div><div class="v">I confirm the transfer landed against the reference number you submitted.</div></div>
+      <div class="row"><div class="k">02</div><div class="v">I send you the course link and the PDF workbook in one email.</div></div>
+      <div class="row"><div class="k">03</div><div class="v">You start the eleven modules whenever you're ready. The link is yours forever.</div></div>
+    </div>
+
+    <p class="aside">If 24 hours pass and you haven't heard from me, write to <a href="mailto:hello@phnompenhadschool.com?subject=Copy%20Shop%20Solo%20%E2%80%94%20I%20paid%20but%20haven%27t%20received%20my%20access">hello@phnompenhadschool.com</a> with your bank reference number and I'll find you.</p>
+  </div>
+</div>
+
+<footer>
+  © Phnom Penh Ad School  ·  <a href="mailto:hello@phnompenhadschool.com">hello@phnompenhadschool.com</a>  ·  Phnom Penh, Cambodia
+</footer>
+
+</body>
+</html>
